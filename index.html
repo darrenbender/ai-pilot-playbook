@@ -23,7 +23,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141413,#f1f1ec);--muted:light-dark(#57574f,#a8a8a0);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#ececea,#222220);--line:light-dark(#141413,#f1f1ec);--y:#ffe600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}
@@ -32,11 +32,21 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .plane{background:var(--plane2)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;padding:10px max(5vw,16px)}
 nav b{font-weight:700;margin-right:auto}
+.nav-links{display:flex;gap:6px 22px;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:500;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{text-decoration:underline}
-@media(max-width:900px){nav{position:static}}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -10px 0 0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.menu-btn .i-x,.menu-btn[aria-expanded=true] .i-bars{display:none}.menu-btn[aria-expanded=true] .i-x{display:block}
+@media(max-width:900px){
+  html{scroll-padding-top:56px}
+  nav .wrap{padding-block:6px}
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:2px max(5vw,16px) 8px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 18px rgba(0,0,0,.08)}
+  nav.open .nav-links{display:flex}
+  .nav-links a+a{border-top:1px solid var(--plane)}
+}
 h1,h2,h3{font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em;max-width:16ch}
 h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.015em;max-width:24ch;margin-bottom:14px}
@@ -131,14 +141,17 @@ footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap">
+<nav aria-label="Sections"><div class="wrap">
   <b>Darren Bender</b>
-  <a href="#plan">Pilot plan</a>
-  <a href="#roi">ROI calculator</a>
-  <a href="#workflow">Workflow</a>
-  <a href="#measure">Metrics</a>
-  <a href="#team">Leading the team</a>
-  <a href="#about">About</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="i-bars" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="i-x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#plan">Pilot plan</a>
+    <a href="#roi">ROI calculator</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#measure">Metrics</a>
+    <a href="#team">Leading the team</a>
+    <a href="#about">About</a>
+  </div>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
@@ -273,6 +286,15 @@ footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 
 <script>
 {
+// Mobile menu: hamburger toggles the section links; a link tap, Escape or an outside tap closes it
+const navEl=document.querySelector('nav'),menuBtn=navEl.querySelector('.menu-btn');
+const setMenu=o=>{navEl.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
+menuBtn.addEventListener('click',()=>setMenu(!navEl.classList.contains('open')));
+navEl.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+document.addEventListener('click',e=>{if(!navEl.contains(e.target))setMenu(false)});
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+
 const sched=[
   {n:'Discover',s:1,e:2,t:'Interviews and baselines'},
   {n:'Design',s:2,e:3,t:'Pick workflows, encode playbook',lt:false},
