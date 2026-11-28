@@ -18,7 +18,7 @@
 /* VOICE: a calm, exact operating plan from an in-house lawyer who builds things.
    IDEA: an architect's work drawing of a legal workflow: plan, schedule, measurements.
    PICTURE: an 8-week pilot drawn as a schedule; a live ROI result in a yellow block.
-   COLOUR and TYPE: white, black, concrete planes, safety yellow on the ROI result only; Hanken Grotesk.
+   COLOUR and TYPE: white, black, concrete planes, safety yellow on the ROI result; green/yellow/red only for NDA triage; Hanken Grotesk.
    LAYOUT: modest title, wide margins, one large drawing per section, stacked under 600px. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141413,#f1f1ec);--muted:light-dark(#57574f,#a8a8a0);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#ececea,#222220);--line:light-dark(#141413,#f1f1ec);--y:#ffe600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -101,8 +101,10 @@ p{margin:0 0 12px;max-width:68ch}
 .lane li::before{content:counter(s);font-weight:700}
 .lane li em{font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
 .tri{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tri span{font-size:13px;font-weight:600;padding:3px 9px;border:1.5px solid var(--line)}
-.tri span:first-child{background:var(--ink);color:var(--bg)}
+.tri span{font-size:13px;font-weight:600;padding:4px 10px;color:#fff}
+.tri span.k-y{color:#141413}
+.k-g{background:#1e7b34}.k-y{background:#ffe600;box-shadow:inset 0 0 0 1px rgba(20,20,19,.3)}.k-r{background:#c0262d}
+.lane .dot{display:inline-block;width:.6em;height:.6em;margin-right:.45em}
 /* phases */
 .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1.5px solid var(--line)}
 .ph{padding:18px 18px 22px 0;border-bottom:1px solid var(--plane)}
@@ -212,10 +214,10 @@ footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
       <ol>
         <li><span>Business uploads the NDA through an intake form</span><em>instant</em></li>
         <li><span>AI checks each clause against the team's playbook and sorts the NDA by risk
-          <div class="tri"><span>Green: standard</span><span>Yellow: review flags</span><span>Red: full review</span></div></span><em>minutes</em></li>
-        <li><span>Green: approved template goes back to the business</span><em>no lawyer time</em></li>
-        <li><span>Yellow: attorney reviews only the flagged clauses, with suggested redlines</span><em>10–15 min</em></li>
-        <li><span>Red: full attorney review, with the AI's issue list as a head start</span><em>as today</em></li>
+          <div class="tri"><span class="k-g">Green: standard</span><span class="k-y">Yellow: review flags</span><span class="k-r">Red: full review</span></div></span><em>minutes</em></li>
+        <li><span><i class="dot k-g" aria-hidden="true"></i>Green: approved template goes back to the business</span><em>no lawyer time</em></li>
+        <li><span><i class="dot k-y" aria-hidden="true"></i>Yellow: attorney reviews only the flagged clauses, with suggested redlines</span><em>10–15 min</em></li>
+        <li><span><i class="dot k-r" aria-hidden="true"></i>Red: full attorney review, with the AI's issue list as a head start</span><em>as today</em></li>
       </ol>
     </div>
   </div>
