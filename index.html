@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In-House AI Pilot Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, exact operating plan from an in-house lawyer who builds things.
+   IDEA: an architect's work drawing of a legal workflow: plan, schedule, measurements.
+   PICTURE: an 8-week pilot drawn as a schedule; a live ROI result in a yellow block.
+   COLOUR and TYPE: white, black, concrete planes, safety yellow on the ROI result only; Hanken Grotesk.
+   LAYOUT: modest title, wide margins, one large drawing per section, stacked under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141413,#f1f1ec);--muted:light-dark(#57574f,#a8a8a0);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#ececea,#222220);--line:light-dark(#141413,#f1f1ec);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.plane{background:var(--plane2)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-weight:700;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{text-decoration:underline}
+@media(max-width:900px){nav{position:static}}
+h1,h2,h3{font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em;max-width:16ch}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.015em;max-width:24ch;margin-bottom:14px}
+h3{font-size:20px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.small{font-size:14px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .who{font-weight:600;margin-bottom:14px}
+.hero .lede{margin-top:16px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* schedule drawing */
+.sched{border:1.5px solid var(--line);background:var(--bg)}
+.sched .hd,.sched .row{display:grid;grid-template-columns:8.5em repeat(8,minmax(0,1fr))}
+.sched .hd span{font-size:13px;color:var(--muted);padding:8px 0;text-align:center;border-left:1px solid var(--plane)}
+.sched .hd span:first-child{border:0}
+.sched .row{border-top:1px solid var(--plane);min-height:58px;align-items:center}
+.sched .row>b{font-size:15px;padding:0 10px;font-weight:600}
+.sched .bar{background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;height:34px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:4px 4px 0 var(--plane)}
+.sched .bar.lt{background:var(--plane);color:var(--ink);box-shadow:none}
+.sched .grid{grid-column:2/-1;grid-row:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));height:100%}
+.sched .grid i{border-left:1px solid var(--plane)}
+.sched .foot{border-top:1.5px solid var(--line);padding:10px 12px;font-size:13px;color:var(--muted);display:flex;gap:6px 18px;flex-wrap:wrap}
+.sched .foot em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block;background:var(--ink)}.sw.lt{background:var(--plane)}
+@media(max-width:600px){.sched .hd,.sched .row{grid-template-columns:5.6em repeat(8,minmax(0,1fr))}.sched .row>b{font-size:13px;padding:0 6px}.sched .bar{font-size:0;padding:0}.sched .hd span{font-size:11px}}
+/* calculator */
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.presets button{font:inherit;font-weight:500;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--plane)}
+.field label{font-weight:500}
+.field .hint{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.field input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.result{background:var(--y);color:#141413;padding:clamp(20px,3vw,32px);box-shadow:8px 8px 0 var(--plane)}
+.result .big{font-size:clamp(44px,7vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.result .lab{font-weight:500;margin:6px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1.5px solid #141413;padding-top:14px}
+.kpis div{font-size:13px}.kpis b{display:block;font-size:24px;line-height:1.1;white-space:nowrap}
+@media(max-width:420px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bars{margin-top:20px}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .t{height:22px;background:rgba(20,20,19,.12)}.bars .f{height:100%;background:#141413;transition:width .4s}
+.bars .f.lt{background:rgba(20,20,19,.4)}
+.bars .r span:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border:1.5px solid #141413;background:transparent;color:#141413;cursor:pointer}
+/* workflow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:800px){.flow{grid-template-columns:minmax(0,1fr)}}
+.lane{border:1.5px solid var(--line);background:var(--bg)}
+.lane header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:14px 16px;border-bottom:1.5px solid var(--line)}
+.lane header b{font-size:20px}.lane header span{font-size:14px;color:var(--muted);white-space:nowrap}
+.lane ol{list-style:none;margin:0;padding:6px 16px 14px;counter-reset:s}
+.lane li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--plane);align-items:baseline}
+.lane li:last-child{border:0}
+.lane li::before{content:counter(s);font-weight:700}
+.lane li em{font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
+.tri{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tri span{font-size:13px;font-weight:600;padding:3px 9px;border:1.5px solid var(--line)}
+.tri span:first-child{background:var(--ink);color:var(--bg)}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1.5px solid var(--line)}
+.ph{padding:18px 18px 22px 0;border-bottom:1px solid var(--plane)}
+.ph .wk{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.ph ul{margin:8px 0 0;padding-left:18px}.ph li{margin-bottom:5px}
+.ph .out{margin-top:10px;font-size:14px;padding-top:8px;border-top:1px solid var(--plane)}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--plane);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500;border-bottom:1.5px solid var(--line)}
+td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.guard{list-style:none;padding:0;margin:8px 0 0}
+.guard li{padding:12px 0;border-bottom:1px solid var(--plane)}
+.guard b{display:block}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+.links{list-style:none;padding:0;margin:0}
+.links li{padding:12px 0;border-bottom:1px solid var(--plane)}
+footer{border-top:1.5px solid var(--line)}
+footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;color:var(--muted)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--plane)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:500;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Darren Bender</b>
+  <a href="#plan">Pilot plan</a>
+  <a href="#roi">ROI calculator</a>
+  <a href="#workflow">Workflow</a>
+  <a href="#measure">Metrics</a>
+  <a href="#team">Leading the team</a>
+  <a href="#about">About</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <div class="who">Darren Bender · Attorney, people leader and legal ops builder · Houston</div>
+    <h1>How I'd run an AI pilot with an in-house legal team</h1>
+    <p class="lede">An eight-week plan to take a busy legal department from "we should try AI" to measured results and a rollout the GC can defend to the business.</p>
+    <p class="small">Sample scenario: a fictional 14-person legal team at a Houston energy company. All figures are illustrative assumptions you can change below.</p>
+  </div>
+  <figure class="sched" aria-label="Eight-week pilot schedule" style="margin:0">
+    <div class="hd"><span></span><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span><span>Wk 7</span><span>Wk 8</span></div>
+    <div id="schedRows"></div>
+    <div class="foot"><em><i class="sw"></i>Core phase</em><em><i class="sw lt"></i>Runs alongside</em><span>Weekly office hours run from week 3 to week 8</span></div>
+  </figure>
+</div></header>
+
+<section class="band plane" id="plan"><div class="wrap">
+  <h2>Five phases, each with something the GC can hold</h2>
+  <p class="lede">Every phase ends in a concrete output, so the pilot stays accountable and the team can see progress.</p>
+  <div class="phases" id="phases"></div>
+</div></section>
+
+<section class="band" id="roi"><div class="wrap">
+  <h2>What the pilot is worth, in the team's own numbers</h2>
+  <p class="lede">Pick a workflow or enter your own volumes. The estimate updates as you type.</p>
+  <div class="presets" role="group" aria-label="Workflow presets">
+    <button type="button" data-p="nda" aria-pressed="true">NDA triage</button>
+    <button type="button" data-p="contract" aria-pressed="false">First-pass contract review</button>
+    <button type="button" data-p="intake" aria-pressed="false">Routine legal questions</button>
+    <button type="button" data-p="lease" aria-pressed="false">Oil and gas lease review</button>
+  </div>
+  <div class="calc">
+    <form id="calcForm" novalidate>
+      <div class="field"><label for="vol">Matters per month</label><input id="vol" type="number" min="0" step="1" inputmode="numeric"><div class="hint">How many of these requests reach legal each month.</div></div>
+      <div class="field"><label for="elig">Share AI can assist (%)</label><input id="elig" type="number" min="0" max="100" step="5" inputmode="numeric"><div class="hint">Matters within playbook scope; the rest stay fully manual.</div></div>
+      <div class="field"><label for="before">Minutes per matter today</label><input id="before" type="number" min="0" step="1" inputmode="numeric"><div class="hint">Lawyer touch time, not calendar time.</div></div>
+      <div class="field"><label for="after">Minutes with AI assist</label><input id="after" type="number" min="0" step="1" inputmode="numeric"><div class="hint">Including the lawyer's review of the AI's work.</div></div>
+      <div class="field"><label for="rate">Loaded cost per hour ($)</label><input id="rate" type="number" min="0" step="5" inputmode="numeric"><div class="hint">Salary plus benefits and overhead, or your outside-counsel rate.</div></div>
+      <div class="field"><label for="seats">Licence cost per year ($)</label><input id="seats" type="number" min="0" step="1000" inputmode="numeric"><div class="hint">Set to 0 to see gross savings.</div></div>
+    </form>
+    <div class="result" aria-live="polite">
+      <div class="big" id="rNet">$0</div>
+      <div class="lab" id="rNetLab">Net value per year</div>
+      <div class="kpis">
+        <div><b id="rHours">0</b>hours back per month</div>
+        <div><b id="rFte">0</b>full-time lawyers freed</div>
+        <div><b id="rCut">0%</b>less touch time</div>
+      </div>
+      <div class="bars">
+        <div class="r"><span>Today</span><div class="t"><div class="f lt" id="bBefore"></div></div><span id="vBefore">0 h</span></div>
+        <div class="r"><span>With AI</span><div class="t"><div class="f" id="bAfter"></div></div><span id="vAfter">0 h</span></div>
+      </div>
+      <p class="small" style="color:#3b3b36;margin-top:14px">Lawyer hours per month on this workflow. Full-time equivalent uses 1,800 working hours a year.</p>
+      <div class="actions"><button type="button" id="copyBtn">Copy summary</button><button type="button" id="resetBtn">Reset preset</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band plane" id="workflow"><div class="wrap">
+  <h2>NDA triage, before and after</h2>
+  <p class="lede">The first workflow I'd pilot: high volume, low risk, a clear playbook, and every sales team feels the wait.</p>
+  <div class="flow">
+    <div class="lane"><header><b>Today</b><span>about 45 min · 2–3 day queue</span></header>
+      <ol>
+        <li><span>Business emails the NDA to the legal inbox</span><em>waits in queue</em></li>
+        <li><span>Attorney opens it and reads every clause</span><em>20 min</em></li>
+        <li><span>Compares terms against the playbook from memory</span><em>10 min</em></li>
+        <li><span>Redlines and drafts a reply</span><em>15 min</em></li>
+        <li><span>Back-and-forth with the counterparty</span><em>varies</em></li>
+      </ol>
+    </div>
+    <div class="lane"><header><b>With AI assist</b><span>about 15 min · same day</span></header>
+      <ol>
+        <li><span>Business uploads the NDA through an intake form</span><em>instant</em></li>
+        <li><span>AI checks each clause against the team's playbook and sorts the NDA by risk
+          <div class="tri"><span>Green: standard</span><span>Yellow: review flags</span><span>Red: full review</span></div></span><em>minutes</em></li>
+        <li><span>Green: approved template goes back to the business</span><em>no lawyer time</em></li>
+        <li><span>Yellow: attorney reviews only the flagged clauses, with suggested redlines</span><em>10–15 min</em></li>
+        <li><span>Red: full attorney review, with the AI's issue list as a head start</span><em>as today</em></li>
+      </ol>
+    </div>
+  </div>
+  <p class="small" style="margin-top:14px">Lawyers stay accountable for every yellow and red decision. The playbook encodes the GC's positions, not the tool's.</p>
+</div></section>
+
+<section class="band" id="measure"><div class="wrap two">
+  <div>
+    <h2>How we'll know it worked</h2>
+    <p>Baselines are captured in weeks 1–2 so the readout compares like with like.</p>
+    <table class="stack">
+      <thead><tr><th>Metric</th><th>How it's measured</th><th>Pilot target</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Guardrails from day one</h2>
+    <ul class="guard" id="guards"></ul>
+  </div>
+</div></section>
+
+<section class="band plane" id="team"><div class="wrap">
+  <h2>Running ten pilots at once, with a team</h2>
+  <p class="lede">One good pilot proves the product. A Legal Engineering team has to repeat it across many clients without quality slipping. This is how I'd lead that as a player-coach.</p>
+  <div class="phases">
+    <div class="ph"><div class="wk">Every week</div><h3>Operating rhythm</h3><ul><li>Pipeline review: every live pilot on one page, green, yellow or red</li><li>Need-to-have vs. nice-to-have triage of client asks</li><li>Short retro on what slowed a pilot down</li></ul><div class="out"><b>Output:</b> a pilot health scorecard leadership can read in two minutes</div></div>
+    <div class="ph"><div class="wk">Every engagement</div><h3>Coaching</h3><ul><li>New engineers shadow a demo, co-lead the next, then run their own</li><li>I take the hardest engagement myself and narrate the calls I make</li><li>Clear goals, regular reviews, direct feedback</li></ul><div class="out"><b>Output:</b> engineers who can run an enterprise pilot alone</div></div>
+    <div class="ph"><div class="wk">Every product gap</div><h3>Voice of the customer</h3><ul><li>One shared log of gaps, each with clients affected and deals at stake</li><li>Ranked before it goes to Product, so the loudest client doesn't win by default</li><li>Followed through to a fix or a clear "not now"</li></ul><div class="out"><b>Output:</b> evidence Product can prioritise from</div></div>
+    <div class="ph"><div class="wk">Every hire</div><h3>Building the team</h3><ul><li>Hire lawyers who have fixed a broken process, not just complained about one</li><li>Interview with a live exercise: diagnose a workflow, demo a fix</li><li>Onboard with the playbook, a shadowed pilot and a 30-day check-in</li></ul><div class="out"><b>Output:</b> a bench that grows without diluting quality</div></div>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>Why I'd run it this way</h2>
+    <p>I'm a Texas and Louisiana attorney who has worked on both sides of this problem. As co-founder and Chief Legal Officer at ProteQC, I built an in-house legal function from zero with a lean team. As a managing attorney at Zwicker &amp; Associates, I hire and review the team behind a 25,000-case operation, and I built an automation suite that other Texas teams adopted.</p>
+    <p>Before law practice took over, I spent years at First American Title as Product Owner and Scrum Master, leading a team across the US, India, and the Philippines through a backlog of thousands of user stories. Every week I sat down with the three divisions we served, each with its own leadership, to write stories with them and sort the need-to-haves from the nice-to-haves. That was product work with real customers, long before AI was generally available.</p>
+    <p>My style is <em>genchi genbutsu</em>: go to where the work happens and do it myself. I worked oil and gas title and leasing as a landman across Texas, Louisiana and Florida. In-house at TX Onshore, I drafted the Schedule A for a $30 million, 15,000-acre option and sat in on JOA negotiations with the CEO. That's why the sample team here is an energy company. I know what done looks like and how to get there, with AI and without it. When a rollout goes sideways, I act.</p>
+  </div>
+  <div>
+    <h3>More</h3>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/darren-bender-tx">LinkedIn profile</a></li>
+      <li><a href="https://product-counsel.darrenbender.com">Product counsel concept demo</a></li>
+      <li><a href="https://pqshield.com/when-quantum-risk-becomes-legal-risk-darren-bender-on-post-quantum/">Post-Quantum Negligence on PQShield's Shielded podcast</a></li>
+      <li><a href="https://www.buzzsprout.com/2445415/episodes/19460619-harvest-now-litigate-later-quantum-exposure-with-darren-bender">Harvest Now, Litigate Later on The Entropy Podcast</a></li>
+      <li>Email: darren.bender@gmail.com</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Darren Bender, JD, BCL, MBA · Houston, TX</span><span>Sample scenario and figures are illustrative.</span></div></footer>
+
+<script>
+{
+const sched=[
+  {n:'Discover',s:1,e:2,t:'Interviews and baselines'},
+  {n:'Design',s:2,e:3,t:'Pick workflows, encode playbook',lt:false},
+  {n:'Pilot',s:3,e:6,t:'12 users, weekly iteration'},
+  {n:'Measure',s:5,e:7,t:'Compare to baseline',lt:true},
+  {n:'Scale',s:7,e:8,t:'GC readout and rollout'}
+];
+document.getElementById('schedRows').innerHTML=sched.map(r=>`<div class="row"><b>${r.n}</b><div class="grid">${'<i></i>'.repeat(8)}</div><div class="bar${r.lt?' lt':''}" style="grid-column:${r.s+1}/${r.e+2};grid-row:1" title="${r.t}">${r.t}</div></div>`).join('');
+
+const phases=[
+  {w:'Weeks 1–2',n:'Discover',i:['Interview the GC, legal ops and four or five power users','Map the top recurring workflows by volume and pain','Capture baselines: touch time, cycle time, backlog'],o:'Workflow heat map and baseline sheet'},
+  {w:'Weeks 2–3',n:'Design',i:['Pick one or two workflows with clear playbooks','Encode the GC\'s positions and fallbacks','Agree success metrics and review rules'],o:'Signed-off pilot charter'},
+  {w:'Weeks 3–6',n:'Pilot',i:['Onboard about 12 users across commercial and compliance','Weekly office hours and a shared feedback log','Tune playbooks and prompts every week'],o:'Working workflows and a living feedback log'},
+  {w:'Weeks 5–7',n:'Measure',i:['Compare results against the baselines','Track adoption by person and by team','Review quality: escalations, rework, misses'],o:'ROI and adoption dashboard'},
+  {w:'Week 8',n:'Scale',i:['Readout to the GC with numbers and user stories','Rollout plan and training path by team','Product feedback summarised for the vendor'],o:'Rollout plan the GC can take to the business'}
+];
+document.getElementById('phases').innerHTML=phases.map(p=>`<div class="ph"><div class="wk">${p.w}</div><h3>${p.n}</h3><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="out"><b>Output:</b> ${p.o}</div></div>`).join('');
+
+const metrics=[
+  ['Touch time','Lawyer minutes per matter, sampled weekly','At least 50% lower'],
+  ['Cycle time','Request to answer, from intake timestamps','Same-day for green NDAs'],
+  ['Adoption','Weekly active users out of those onboarded','80% by week 6'],
+  ['Quality','Escalations and rework found in spot checks','No rise against baseline'],
+  ['Satisfaction','Short survey of legal and business users','Most would keep using it']
+];
+document.getElementById('metrics').innerHTML=metrics.map(m=>`<tr>${m.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const guards=[
+  ['Lawyer in the loop','No AI output leaves legal without an attorney\'s review, except green items under an approved template.'],
+  ['Confidential data','Only matters cleared for the platform; privilege and data-handling rules agreed with IT and security first.'],
+  ['Playbook ownership','The GC owns the positions. The pilot changes how they\'re applied, not what they are.'],
+  ['Exit criteria','If quality drops or adoption stalls by week 5, we pause, fix, or narrow scope.']
+];
+document.getElementById('guards').innerHTML=guards.map(g=>`<li><b>${g[0]}</b>${g[1]}</li>`).join('');
+
+const presets={
+  nda:{vol:120,elig:70,before:45,after:15,rate:150,seats:30000},
+  contract:{vol:60,elig:60,before:120,after:60,rate:175,seats:30000},
+  intake:{vol:200,elig:50,before:20,after:8,rate:150,seats:30000},
+  lease:{vol:40,elig:60,before:90,after:40,rate:175,seats:30000}
+};
+const names={nda:'NDA triage',contract:'first-pass contract review',intake:'routine legal questions',lease:'oil and gas lease review'};
+const ids=['vol','elig','before','after','rate','seats'];
+const el=id=>document.getElementById(id);
+let cur='nda';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem('aiPilotCalc')||'{}')||{}}catch(e){saved={}}
+if(saved.cur&&presets[saved.cur])cur=saved.cur;
+const fmt$=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const fmtN=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const num=id=>{const v=parseFloat(el(id).value);return isFinite(v)&&v>0?v:0};
+function load(p,useSaved){
+  const vals=useSaved&&saved.vals&&saved.cur===p?saved.vals:presets[p];
+  ids.forEach(k=>el(k).value=vals[k]);
+  document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  calc();
+}
+let summary='';
+function calc(){
+  const vol=num('vol'),elig=Math.min(num('elig'),100)/100,b=num('before'),a=num('after'),rate=num('rate'),seats=num('seats');
+  const hb=vol*b/60;
+  const ha=(vol*elig*Math.min(a,b)+vol*(1-elig)*b)/60;
+  const saved_h=hb-ha;
+  const gross=saved_h*12*rate;
+  const net=gross-seats;
+  const fte=saved_h*12/1800;
+  const cut=hb>0?saved_h/hb:0;
+  el('rNet').textContent=fmt$(net);
+  el('rNetLab').textContent=seats>0?'Net value per year, after licence cost':'Gross value per year';
+  el('rHours').textContent=fmtN(saved_h);
+  el('rFte').textContent=fmtN(fte,1);
+  el('rCut').textContent=fmtN(cut*100)+'%';
+  el('vBefore').textContent=fmtN(hb)+' h';
+  el('vAfter').textContent=fmtN(ha)+' h';
+  const mx=Math.max(hb,1);
+  el('bBefore').style.width=(hb/mx*100)+'%';
+  el('bAfter').style.width=(ha/mx*100)+'%';
+  summary=`AI pilot estimate (${names[cur]}): ${fmtN(vol)} matters/month, ${fmtN(elig*100)}% AI-assisted, ${fmtN(b)} → ${fmtN(Math.min(a,b))} min each. Saves ${fmtN(saved_h)} lawyer hours/month (${fmtN(cut*100)}% less touch time, ${fmtN(fte,1)} FTE). Value: ${fmt$(gross)}/yr gross, ${fmt$(net)}/yr net of ${fmt$(seats)} licence cost. Illustrative assumptions.`;
+  try{localStorage.setItem('aiPilotCalc',JSON.stringify({cur,vals:Object.fromEntries(ids.map(k=>[k,el(k).value]))}))}catch(e){}
+}
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.p;load(cur,false)}));
+ids.forEach(k=>el(k).addEventListener('input',calc));
+el('calcForm').addEventListener('submit',e=>e.preventDefault());
+el('resetBtn').addEventListener('click',()=>load(cur,false));
+el('copyBtn').addEventListener('click',async()=>{
+  const btn=el('copyBtn');
+  try{await navigator.clipboard.writeText(summary);btn.textContent='Copied'}catch(e){btn.textContent='Copy not available here'}
+  setTimeout(()=>btn.textContent='Copy summary',1800);
+});
+load(cur,true);
+}
+</script>
+</body>
+</html>
