@@ -31,6 +31,12 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .plane{background:var(--plane2)}
+.talk{background:var(--ink);color:var(--bg)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:800px){.talk .wrap{grid-template-columns:minmax(0,1fr)}}
+.talk .small{color:inherit;opacity:.75}
+.talk .open{font-size:clamp(24px,2.6vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-bottom:18px;max-width:30ch}
+.talk .script p:not(.open){font-size:18px;max-width:62ch}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px 22px;align-items:center;padding:10px max(5vw,16px)}
 nav b{font-weight:700;margin-right:auto}
@@ -174,6 +180,18 @@ footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
   <div class="phases" id="phases"></div>
 </div></section>
 
+<section class="band talk" id="conversation"><div class="wrap">
+  <div>
+    <h2>Every pilot starts with the same conversation</h2>
+    <p class="small">How I open with a client's GC, before week 1.</p>
+  </div>
+  <div class="script">
+    <p class="open">AI doesn't replace lawyers, because it can't be accountable. You can.</p>
+    <p>So let's deal with hallucinations up front. I won't tell you not to worry. I'll show you how to trace each answer back to its source, so you can check it the way you'd check an associate's draft. You already supervise work you didn't write and sign off on decisions under uncertainty. That's risk tolerance, and you've built it over a career.</p>
+    <p>Now picture an associate who drafts the first pass of every NDA and answers routine questions overnight. It isn't as good as you, but it gets most of the way there. Your job becomes the last stretch: judgment and final revision. Every hour you spend on first drafts is an hour you don't spend on work only you can do. That's the opportunity cost, and a pilot measures it for your team. Then you decide: take on more work with the same team, or give people their evenings back.</p>
+  </div>
+</div></section>
+
 <section class="band" id="roi"><div class="wrap">
   <h2>What the pilot is worth, in the team's own numbers</h2>
   <p class="lede">Pick a workflow or enter your own volumes. The estimate updates as you type.</p>
@@ -257,7 +275,7 @@ footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
   <p class="lede">One good pilot proves the product. A Legal Engineering team has to repeat it across many clients without quality slipping. This is how I'd lead that as a player-coach.</p>
   <div class="phases">
     <div class="ph"><div class="wk">Every week</div><h3>Operating rhythm</h3><ul><li>Pipeline review: every live pilot on one page, green, yellow or red</li><li>Need-to-have vs. nice-to-have triage of client asks</li><li>Short retro on what slowed a pilot down</li></ul><div class="out"><b>Output:</b> a pilot health scorecard leadership can read in two minutes</div></div>
-    <div class="ph"><div class="wk">Every engagement</div><h3>Coaching</h3><ul><li>New engineers shadow a demo, co-lead the next, then run their own</li><li>I take the hardest engagement myself and narrate the calls I make</li><li>Clear goals, regular reviews, direct feedback</li></ul><div class="out"><b>Output:</b> engineers who can run an enterprise pilot alone</div></div>
+    <div class="ph"><div class="wk">Every engagement</div><h3>Coaching</h3><ul><li>New engineers shadow a demo, co-lead the next, then run their own</li><li>The <a href="#conversation">opening conversation</a> is in the team playbook, so every Legal Engineer starts the same way</li><li>I take the hardest engagement myself and narrate the calls I make</li><li>Clear goals, regular reviews, direct feedback</li></ul><div class="out"><b>Output:</b> engineers who can run an enterprise pilot alone</div></div>
     <div class="ph"><div class="wk">Every product gap</div><h3>Voice of the customer</h3><ul><li>One shared log of gaps, each with clients affected and deals at stake</li><li>Ranked before it goes to Product, so the loudest client doesn't win by default</li><li>Followed through to a fix or a clear "not now"</li></ul><div class="out"><b>Output:</b> evidence Product can prioritize from</div></div>
     <div class="ph"><div class="wk">Every hire</div><h3>Building the team</h3><ul><li>Hire lawyers who have fixed a broken process, not just complained about one</li><li>Interview with a live exercise: diagnose a workflow, demo a fix</li><li>Onboard with the playbook, a shadowed pilot and a 30-day check-in</li></ul><div class="out"><b>Output:</b> a bench that grows without diluting quality</div></div>
   </div>
@@ -307,7 +325,7 @@ document.getElementById('schedRows').innerHTML=sched.map(r=>`<div class="row"><b
 const phases=[
   {w:'Weeks 1–2',n:'Discover',i:['Interview the GC, legal ops and four or five power users','Map the top recurring workflows by volume and pain','Capture baselines: touch time, cycle time, backlog'],o:'Workflow heat map and baseline sheet'},
   {w:'Weeks 2–3',n:'Design',i:['Pick one or two workflows with clear playbooks','Encode the GC\'s positions and fallbacks','Agree success metrics and review rules'],o:'Signed-off pilot charter'},
-  {w:'Weeks 3–6',n:'Pilot',i:['Onboard about 12 users across commercial and compliance','Weekly office hours and a shared feedback log','Tune playbooks and prompts every week'],o:'Working workflows and a living feedback log'},
+  {w:'Weeks 3–6',n:'Pilot',i:['Onboard 12 of the 14: everyone except the GC, who sponsors the pilot, and the legal ops lead, who runs it day to day','Weekly office hours and a shared feedback log','Tune playbooks and prompts every week'],o:'Working workflows and a living feedback log'},
   {w:'Weeks 5–7',n:'Measure',i:['Compare results against the baselines','Track adoption by person and by team','Review quality: escalations, rework, misses'],o:'ROI and adoption dashboard'},
   {w:'Week 8',n:'Scale',i:['Readout to the GC with numbers and user stories','Rollout plan and training path by team','Product feedback summarized for the vendor'],o:'Rollout plan the GC can take to the business'}
 ];
