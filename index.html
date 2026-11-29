@@ -45,7 +45,7 @@ nav a{text-decoration:none;font-weight:500;padding:8px 0;min-height:44px;display
 nav a:hover{text-decoration:underline}
 .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -10px 0 0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
 .menu-btn .i-x,.menu-btn[aria-expanded=true] .i-bars{display:none}.menu-btn[aria-expanded=true] .i-x{display:block}
-@media(max-width:900px){
+@media(max-width:1000px){
   html{scroll-padding-top:56px}
   nav .wrap{padding-block:6px}
   .menu-btn{display:inline-flex}
@@ -152,6 +152,7 @@ footer .wrap{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="i-bars" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="i-x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <div class="nav-links" id="navLinks">
     <a href="#plan">Pilot plan</a>
+    <a href="#conversation">Client conversation</a>
     <a href="#roi">ROI calculator</a>
     <a href="#workflow">Workflow</a>
     <a href="#measure">Metrics</a>
@@ -311,7 +312,7 @@ menuBtn.addEventListener('click',()=>setMenu(!navEl.classList.contains('open')))
 navEl.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){setMenu(false);menuBtn.focus()}});
 document.addEventListener('click',e=>{if(!navEl.contains(e.target))setMenu(false)});
-matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
 const sched=[
   {n:'Discover',s:1,e:2,t:'Interviews and baselines'},
